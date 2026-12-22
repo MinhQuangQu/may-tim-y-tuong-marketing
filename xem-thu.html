@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xem thử bài đăng</title>
+<style>
+  :root { --nen: #f0f2f5; --the: #fff; --chu: #080809; --mo: #65686c; --vien: #dadde1; --xanh: #0064d1; --nut: #e4e6eb; --rong: 500px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--nen); color: var(--chu); font: 15px/20px system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 0; border-radius: 6px; background: var(--nut); padding: 7px 12px; font-weight: 600; }
+  button:hover { filter: brightness(.96); }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid var(--xanh); outline-offset: 2px; }
+  button[aria-pressed="true"] { background: #dcebfd; color: var(--xanh); }
+  a { color: var(--xanh); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .thanh { position: sticky; top: 0; z-index: 5; background: var(--the); border-bottom: 1px solid var(--vien); padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: center; }
+  .thanh strong { font-size: 17px; }
+  .thanh label { display: flex; gap: 8px; align-items: center; color: var(--mo); }
+  .thanh input { width: 170px; padding: 6px 10px; border: 1px solid var(--vien); border-radius: 6px; background: var(--the); color: var(--chu); }
+  .nhom { display: flex; gap: 6px; }
+  .chinh { background: var(--xanh); color: #fff; }
+
+  main { max-width: 900px; margin: 0 auto; padding: 20px 12px 80px; }
+  .hang { display: grid; grid-template-columns: minmax(0, var(--rong)) 340px; gap: 20px; justify-content: center; margin-bottom: 28px; align-items: start; }
+
+  .bai { background: var(--the); border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.2); overflow: hidden; }
+  .dau { display: flex; gap: 10px; align-items: center; padding: 12px 16px 0; }
+  .anh-trang { width: 40px; height: 40px; border-radius: 50%; background: #5b6b7f; color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; }
+  .ten { font-weight: 600; }
+  .phu { color: var(--mo); font-size: 13px; line-height: 16px; }
+  .chu { padding: 8px 16px 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .chu button { all: unset; cursor: pointer; font-weight: 600; color: var(--mo); }
+  .chu button:hover { text-decoration: underline; }
+  .chu button:focus-visible { outline: 2px solid var(--xanh); }
+  .sua { display: block; width: calc(100% - 24px); margin: 8px 12px 12px; padding: 8px; border: 1px solid var(--xanh); border-radius: 6px; resize: vertical; background: var(--the); }
+  .khung-anh { aspect-ratio: 1.91; background: #e4e6eb; border-block: 1px solid var(--vien); display: grid; place-content: center; text-align: center; padding: 24px 32px; color: var(--mo); gap: 4px; }
+  .anh-bai { display: block; width: 100%; max-height: 625px; object-fit: cover; border-block: 1px solid var(--vien); }
+  .khung-anh b { color: var(--chu); }
+  .hanh-dong { display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px 12px; color: var(--mo); font-weight: 600; text-align: center; }
+  .hanh-dong span { padding: 8px 0; }
+
+  .xet { font-size: 14px; display: grid; gap: 10px; padding-top: 4px; }
+  .xet h2 { margin: 0; font-size: 16px; line-height: 21px; text-wrap: balance; }
+  .xet p { margin: 0; color: var(--mo); overflow-wrap: anywhere; }
+  .xet .nhom { flex-wrap: wrap; }
+  .xet button { padding: 7px 10px; }
+  .xet textarea { width: 100%; min-height: 58px; padding: 8px; border: 1px solid var(--vien); border-radius: 6px; resize: vertical; background: var(--the); }
+  .xet .da-sua { color: #8a4b00; font-weight: 600; }
+
+  #hop { width: min(640px, 92vw); border: 0; border-radius: 10px; padding: 18px; }
+  #hop::backdrop { background: rgba(0,0,0,.45); }
+  #hop textarea { width: 100%; height: 46vh; margin: 10px 0; padding: 10px; border: 1px solid var(--vien); border-radius: 6px; }
+  .dien-thoai { --rong: 375px; }
+
+  @media (max-width: 820px) {
+    .hang { grid-template-columns: minmax(0, var(--rong)); }
+    .thanh { position: static; }
+  }
+</style>
+</head>
+<body>
+<header class="thanh">
+  <strong>Xem thử bài đăng</strong>
+  <label>Tên trang <input id="ten-trang" autocomplete="off"></label>
+  <div class="nhom" role="group" aria-label="Khổ xem">
+    <button id="kho-may" aria-pressed="true">Máy tính</button>
+    <button id="kho-dt" aria-pressed="false">Điện thoại</button>
+  </div>
+  <div class="nhom" role="group" aria-label="Chọn bản cho tất cả các bài">
+    <button id="tat-ngan">Tất cả bản ngắn</button>
+    <button id="tat-ke">Tất cả bản kể chuyện</button>
+  </div>
+  <button id="chep" class="chinh"></button>
+</header>
+<main id="danh-sach"></main>
+
+<dialog id="hop">
+  <strong>Nhận xét của bạn</strong>
+  <textarea id="ket-qua" readonly aria-label="Nhận xét để chép"></textarea>
+  <div class="nhom"><button id="chep-lai" class="chinh">Chép</button><button id="dong">Đóng</button><span id="bao" role="status"></span></div>
+</dialog>
+
+<script>
+const BAI = [{"file": "nhap/2026-12-22-banh-kem-xau.md", "meta": {"tieu_de": "Tiệm bánh đắt khách nhờ bánh xấu", "y_tuong": "2026-12-22 số 1", "ma_chien_dich": "banh-kem-xau", "kieu": "1", "anh": "anh/2026-12-22-banh-kem-xau.jpg", "nguon_anh": "bánh của tiệm Pink Bakery, TP.HCM, do nhân vật cung cấp cho báo Thanh Niên", "goi_y_anh": "Tự vẽ một khuôn mặt cau có lên chiếc bánh kem nhỏ rồi chụp từ trên xuống", "link_anh": "https://thanhnien.vn/banh-kem-cang-xau-cang-dat-khach-tiem-banh-phai-tu-choi-don-vi-qua-tai-185261116142155715.htm"}, "ban": [{"ten": "Bản ngắn", "chu": "Có một tiệm bánh ở Hà Nội gần như ngày nào cũng phải từ chối khách. Món bán chạy nhất của họ là bánh kem xấu.\n\nMặt méo, mắt trợn, biểu cảm cau có. Khách đặt về để chọc nhau ngày sinh nhật. Giờ loại bánh này chiếm khoảng 80% đơn của tiệm.\n\nTất cả bắt đầu từ yêu cầu kỳ lạ của một người khách.\n\nKhách từng nhờ bạn làm món gì lạ nhất?\n\nNguồn: Bông Cakes, theo báo Thanh Niên: https://thanhnien.vn/banh-kem-cang-xau-cang-dat-khach-tiem-banh-phai-tu-choi-don-vi-qua-tai-185261116142155715.htm\n#ytuongbanhang #banhkem", "tu": 75}, {"ten": "Bản kể chuyện", "chu": "Muốn mua một chiếc bánh kem xấu vào cuối tuần, bạn thường phải đặt trước 2-3 ngày.\n\nChuyện ở Bông Cakes, một tiệm bánh tại Hà Nội. Đầu tháng 2, có khách nhờ làm một chiếc bánh tạo hình kỳ quặc. Thuỷ, chủ tiệm 27 tuổi, đăng ảnh lên Threads. Thế là nhiều người gửi ảnh tới xin làm cái tương tự.\n\nĐến tháng 6-7, nhiều video bánh xấu của tiệm đạt hàng triệu lượt xem trên TikTok. Giờ loại bánh này chiếm khoảng 80% đơn, giá từ 190.000 đồng.\n\nSao bánh xấu lại đắt khách? Một bạn 18 tuổi hay mua loại bánh này kể: thay vì nghe khen \"bánh đẹp quá\", bạn ấy muốn mọi người bật cười ngay khi mở hộp. Bánh đẹp thì khen một câu là xong. Bánh xấu thì cả nhóm trêu nhau suốt buổi tiệc.\n\nLần tới có khách đòi món kỳ kỳ, bạn thử làm một cái rồi đăng ảnh xem sao.\n\nKhách từng nhờ bạn làm gì lạ nhất?\n\nNguồn: Bông Cakes, theo báo Thanh Niên: https://thanhnien.vn/banh-kem-cang-xau-cang-dat-khach-tiem-banh-phai-tu-choi-don-vi-qua-tai-185261116142155715.htm\n#ytuongbanhang #banhkem", "tu": 168}]}, {"file": "nhap/2026-12-22-yahoo-scroll-stoppr.md", "meta": {"tieu_de": "Yahoo bán nhẫn chống lướt điện thoại", "y_tuong": "2026-12-22 số 2", "ma_chien_dich": "yahoo-scroll-stoppr", "kieu": "1", "anh": "anh/2026-12-22-yahoo-scroll-stoppr.jpg", "nguon_anh": "Yahoo, đăng trên Creative Bloq", "goi_y_anh": "Ngón cái đeo một chiếc nhẫn to quá cỡ, bên cạnh là điện thoại đang mở", "link_anh": "https://www.creativebloq.com/design/branding/who-won-april-fools-in-2026"}, "ban": [{"ten": "Bản ngắn", "chu": "Yahoo từng bán một chiếc nhẫn để bạn hết lướt nổi điện thoại.\n\nNhẫn nhỏ mà nặng, đeo vào ngón cái là chịu, khỏi lướt. Giá 4,99 đô, bán ngay trên TikTok. Mở hộp ra còn nghe câu hát \"Yahoo\" quen tai.\n\nRa đúng dịp Cá tháng Tư nên nghe như đùa. Vậy mà bán thật, và hết hàng nhanh.\n\nNếu làm một món đồ trêu chính nghề của mình, bạn sẽ bán gì?\n\nNguồn: Yahoo, theo Creative Bloq: https://www.creativebloq.com/design/branding/who-won-april-fools-in-2026\n#ytuongbanhang #cathangtu", "tu": 74}, {"ten": "Bản kể chuyện", "chu": "Một công ty kiếm tiền từ người lướt mạng lại đi bán đồ chống lướt mạng.\n\nĐó là Yahoo, dịp Cá tháng Tư năm nay. Họ làm một chiếc nhẫn nhỏ mà nặng, đeo vào ngón cái là hết lướt nổi màn hình. Nghe y như trò đùa. Nhưng họ bán thật, 4,99 đô một chiếc, ngay trên gian hàng TikTok của mình. Mở hộp ra thì nghe câu hát \"Yahoo\" quen tai. Hàng hết nhanh.\n\nMình thích món này vì hai lẽ.\n\nMột là nó tự trêu mình. Cũng câu đó mà người khác nói thì thành dạy đời, Yahoo nói thì buồn cười.\n\nHai là nó mua được. Trò đùa thường vui một ngày rồi trôi. Món đồ thì nằm trên bàn, được chụp ảnh, được đem khoe.\n\nShop nhỏ cũng làm được, chỉ cần vài chục món. Tiệm trà sữa bán bình nước lọc. Quán cà phê bán bịt mắt ngủ sớm.\n\nCòn shop bạn thì tự trêu mình bằng món gì?\n\nNguồn: Yahoo, theo Creative Bloq: https://www.creativebloq.com/design/branding/who-won-april-fools-in-2026\n#ytuongbanhang #cathangtu", "tu": 165}]}, {"file": "nhap/2026-12-22-quan-nuoc-hu-khach.md", "meta": {"tieu_de": "Quán nước chỉ có bàn tay lông xù", "y_tuong": "2026-12-22 số 3", "ma_chien_dich": "quan-nuoc-hu-khach", "kieu": "1", "anh": "anh/2026-12-22-quan-nuoc-hu-khach.jpg", "nguon_anh": "Quỳnh Tâm / Dân trí", "goi_y_anh": "Một bàn tay đeo găng lông xù thò qua ô cửa gỗ, cầm ly nước", "link_anh": "https://dantri.com.vn/du-lich/quan-nuoc-khong-chu-o-tphcm-gay-sot-khach-meu-mao-vi-bi-hu-20260731180749394.htm"}, "ban": [{"ten": "Bản ngắn", "chu": "Mua ly trà sữa mà tim đập như đi nhà ma.\n\nTrong một con hẻm ở TP.HCM có quán nước không thấy người bán. Bạn bỏ thẻ chọn món vào hộp gỗ. Một bàn tay lông xù, móng dài, thò ra lấy. Khoảng 5 phút sau, khói bốc lên, bàn tay ấy đưa nước cho bạn.\n\nQuán không có chỗ ngồi. Vậy mà có khách chạy hơn 10km, quay lại lần hai.\n\nBạn dám đi một mình không?\n\nNguồn: quán Nấm Núp, theo báo Dân trí: https://dantri.com.vn/du-lich/quan-nuoc-khong-chu-o-tphcm-gay-sot-khach-meu-mao-vi-bi-hu-20260731180749394.htm\n#ytuongbanhang #quannuoc", "tu": 78}, {"ten": "Bản kể chuyện", "chu": "Bạn bỏ tấm thẻ vào chiếc hộp gỗ. Vài giây sau hộp bật mở, một bàn tay lông xù móng dài thò ra lấy thẻ.\n\nĐó là cách gọi nước ở Nấm Núp, một quán trong hẻm đường Ung Văn Khiêm, TP.HCM. Quán không có quầy, không có nhân viên chào, cũng không có chỗ ngồi. Đang đứng chờ thì một cái đầu ma-nơ-canh nhô ra, rồi một con rắn nhựa lao tới. Khoảng 5 phút sau, khói trắng bốc lên, bàn tay kia đưa ly nước qua ô cửa.\n\nNước giá 30.000 đến 40.000 đồng. Có hai mẹ con đi hơn 10km, quay lại lần thứ hai, vì chẳng biết lần này sẽ bị hù kiểu gì.\n\nCái hay là quán bán luôn cả lúc chờ. Ở chỗ khác, 5 phút chờ nước là 5 phút bấm điện thoại. Ở đây, đó là phần vui nhất.\n\nỞ shop bạn, khách hay phải đứng chờ lúc nào? Thử bày một trò nhỏ vào đúng lúc đó xem.\n\nNguồn: quán Nấm Núp, theo báo Dân trí: https://dantri.com.vn/du-lich/quan-nuoc-khong-chu-o-tphcm-gay-sot-khach-meu-mao-vi-bi-hu-20260731180749394.htm\n#ytuongbanhang #quannuoc", "tu": 167}]}, {"file": "nhap/2026-12-22-td-bien-khoet-lo.md", "meta": {"tieu_de": "Tấm biển quảng cáo có cái lỗ", "y_tuong": "2026-12-22 số 4", "ma_chien_dich": "td-bien-khoet-lo", "kieu": "3", "anh": "anh/2026-12-22-td-bien-khoet-lo.jpg", "nguon_anh": "TD Bank / Ogilvy, đăng trên Creative Bloq", "goi_y_anh": "Tấm bìa xanh khoét ô vuông, giơ lên trước biển hiệu hoặc giàn hoa gần shop", "link_anh": "https://www.creativebloq.com/creative-inspiration/advertising/bank-steals-famous-logos-in-genius-ad-campaign"}, "ban": [{"ten": "Bản ngắn", "chu": "Một ngân hàng muốn nhắc tới Starbucks, Nike trong quảng cáo mà không được dùng logo. Họ bèn khoét một cái lỗ.\n\nTấm biển xanh trơn, giữa có ô vuông. Nhìn qua ô là thấy một mẩu logo thật trên biển hiệu ngoài phố. Ý là: bạn có thể mua một mẩu cổ phiếu của các hãng này, chỉ từ 1 đô.\n\nQuanh shop bạn có góc nào đáng được đóng khung?\n\nNguồn: TD Bank, Ogilvy Canada thực hiện, theo Creative Bloq: https://www.creativebloq.com/creative-inspiration/advertising/bank-steals-famous-logos-in-genius-ad-campaign\n#ytuongbanhang #bienquangcao", "tu": 72}, {"ten": "Bản kể chuyện", "chu": "Phần hay nhất của tấm biển quảng cáo này là cái lỗ.\n\nTD, một ngân hàng ở Canada, cho khách mua một phần nhỏ của cổ phiếu, chỉ từ 1 đô. Họ muốn nhắc tới McDonald's, Starbucks, Nike, mà dùng logo hãng khác thì vướng luật. Vậy là họ làm biển xanh trơn, khoét ô vuông. Nhìn đúng góc, một mẩu logo thật ngoài phố nằm gọn trong ô.\n\nMang về shop nhỏ ở mình, mình nghĩ tới mấy kiểu:\n\n- Quán cà phê: bảng khoét ô hướng ra giàn hoa giấy đầu hẻm, ghi \"Cảnh này tính luôn trong giá ly bạc xỉu\".\n- Shop quần áo: bìa khoét hình chiếc váy. Khách giơ lên chỗ nào, váy có hoa văn chỗ đó.\n- Tiệm bánh: dán kín cửa kính, chừa một ô tròn nhìn thẳng vào mẻ bánh mới ra lò.\n\nNhớ là mượn cảnh thôi, đừng mượn logo hãng khác nhé.\n\nTrước cửa shop bạn đang có gì hay để đóng khung?\n\nNguồn: TD Bank, Ogilvy Canada thực hiện, theo Creative Bloq: https://www.creativebloq.com/creative-inspiration/advertising/bank-steals-famous-logos-in-genius-ad-campaign\n#ytuongbanhang #bienquangcao", "tu": 162}]}, {"file": "nhap/2026-12-22-goodwipes-dap-tra-wet-ones.md", "meta": {"tieu_de": "Hai hãng khăn ướt cà khịa nhau giữa phố", "y_tuong": "2026-12-22 số 5", "ma_chien_dich": "goodwipes-dap-tra-wet-ones", "kieu": "1", "anh": "anh/2026-12-22-goodwipes-dap-tra-wet-ones.jpg", "nguon_anh": "đăng trên B&T", "goi_y_anh": "Hai ngón tay chụm lại chụp thật gần, nhìn thoáng qua dễ hiểu lầm", "link_anh": "https://www.bandt.com.au/were-just-for-butts-goodwipes-responds-to-wet-ones-in-ooh-face-off/"}, "ban": [{"ten": "Bản ngắn", "chu": "Khắp New York có những tấm ảnh trông y như mông người. Nhìn kỹ mới ra ngón tay.\n\nĐó là quảng cáo khăn ướt Wet Ones: \"Chỉ dành cho tay\". goodwipes, hãng khăn đi vệ sinh, treo luôn biển bên cạnh: \"Tụi tôi thì đúng là chỉ dành cho mông\". Màn đáp trả làm xong trong chưa đầy 24 giờ.\n\nTiệm kế bên mà trêu bạn kiểu này, bạn treo biển gì? 😄\n\nNguồn: goodwipes và Wet Ones (BBH USA thực hiện), theo B&T: https://www.bandt.com.au/were-just-for-butts-goodwipes-responds-to-wet-ones-in-ooh-face-off/\n#ytuongbanhang #bienquangcao", "tu": 72}, {"ten": "Bản kể chuyện", "chu": "Hồi tháng 10, hai hãng khăn ướt cà khịa nhau ngay Quảng trường Thời đại ở New York.\n\nWet Ones mở màn. Họ treo những tấm ảnh trông y như mông người, nhìn kỹ mới ra ngón tay với lòng bàn tay. Câu đi kèm: \"Chỉ dành cho tay\". Vì có khảo sát cho thấy hơn một nửa người Mỹ lấy khăn lau tay đi lau chỗ khác.\n\ngoodwipes, hãng khăn đi vệ sinh, treo luôn biển bên cạnh: \"Tụi tôi thì đúng là chỉ dành cho mông\". Họ làm xong trong chưa đầy 24 giờ.\n\nWet Ones đổi biển để đáp lại, đại ý: tụi này lo tay, bạn lo mông, cùng nhau dọn sạch thành phố. Rồi hai bên đăng chung một bài.\n\ngoodwipes nói họ luôn chừa lại một ít tiền chưa định làm gì, để có chuyện hay là nhảy vào được ngay.\n\nShop nhỏ còn nhanh hơn. Một tấm bảng, một viên phấn là xong.\n\nGần shop bạn có ai đáng để trêu một câu không?\n\nNguồn: goodwipes và Wet Ones (BBH USA thực hiện), theo B&T: https://www.bandt.com.au/were-just-for-butts-goodwipes-responds-to-wet-ones-in-ooh-face-off/\n#ytuongbanhang #bienquangcao", "tu": 171}]}, {"file": "nhap/2026-12-22-opentable-hoa-don-cua-me.md", "meta": {"tieu_de": "Tờ hóa đơn của mẹ, tổng cộng 0 đồng", "y_tuong": "2026-12-22 số 6", "ma_chien_dich": "opentable-hoa-don-cua-me", "kieu": "3", "anh": "anh/2026-12-22-opentable-hoa-don-cua-me.jpg", "nguon_anh": "Freddie McHenry, đăng trên The Stable", "goi_y_anh": "Tờ hóa đơn in nhiệt dài, tự gõ vài dòng việc mẹ làm, tổng cộng 0đ", "link_anh": "https://www.thestable.com.au/2045-open-table-presents-lifes-biggest-bill-to-everyone-with-a-mother/"}, "ban": [{"ten": "Bản ngắn", "chu": "Mang nặng con. Ngó gầm giường giùm con. Thương con vô hạn.\nTổng cộng: $0.00\n\nĐó là tờ hóa đơn nhà hàng dài ngoằng, treo ở Melbourne, Úc, dịp Ngày của Mẹ. Cuối tờ ghi: bạn không bao giờ trả hết hóa đơn này đâu, nhưng bữa tới thì bạn trả được.\n\nNếu mẹ gửi hóa đơn cho bạn, dòng đầu tiên sẽ là gì?\n\nNguồn: OpenTable, công ty quảng cáo 2045 thực hiện, theo The Stable: https://www.thestable.com.au/2045-open-table-presents-lifes-biggest-bill-to-everyone-with-a-mother/\n#ytuongbanhang #ngaycuame", "tu": 65}, {"ten": "Bản kể chuyện", "chu": "Thứ khô khan nhất trong quán ăn là tờ hóa đơn. Vậy mà có một tờ đọc xong chỉ muốn gọi cho mẹ.\n\nDịp Ngày của Mẹ năm nay, dịch vụ đặt bàn OpenTable treo ở Melbourne, Úc một tờ hóa đơn dài ngoằng. Trên đó là những việc mẹ làm cả đời: mang nặng con, ngó gầm giường giùm con, thương con vô hạn. Dòng nào cũng lặp lại nhiều lần. Tổng cộng: $0.00.\n\nCuối tờ ghi: bạn không bao giờ trả hết hóa đơn này, nhưng bữa tới thì bạn trả được.\n\nShop nhỏ làm theo gần như không tốn tiền. Dịp 8/3 hay Vu Lan chẳng hạn:\n\n- Quán cơm: thêm một dòng cuối hóa đơn, \"Công mẹ nấu cơm cho bạn: 0đ\".\n- Tiệm bánh: kẹp tờ hóa đơn 0 đồng vào hộp, chừa dòng trống cho khách tự điền.\n- Shop quần áo: in lên thẻ treo, \"Mẹ từng nhường bạn mua áo mới trước\".\n\nDòng đầu tiên trên hóa đơn của mẹ bạn là gì?\n\nNguồn: OpenTable, công ty quảng cáo 2045 thực hiện, theo The Stable: https://www.thestable.com.au/2045-open-table-presents-lifes-biggest-bill-to-everyone-with-a-mother/\n#ytuongbanhang #ngaycuame", "tu": 168}]}, {"file": "nhap/2026-12-22-tesco-bien-hoa-tulip.md", "meta": {"tieu_de": "Tấm biển làm ra để người ta lấy về", "y_tuong": "2026-12-22 số 7", "ma_chien_dich": "tesco-bien-hoa-tulip", "kieu": "3", "anh": "anh/2026-12-22-tesco-bien-hoa-tulip.jpg", "nguon_anh": "đăng trên Creative Salon", "goi_y_anh": "Tấm bảng gắn đầy túi bánh hoặc bông hoa, có một chỗ trống vừa bị lấy", "link_anh": "https://creative.salon/articles/work/tesco-mothers-day-bbh"}, "ban": [{"ten": "Bản ngắn", "chu": "Có một tấm biển quảng cáo làm ra để người ta lấy mang về.\n\nTrước Ngày của Mẹ, siêu thị Tesco dựng ở một nhà ga London tấm biển có chữ xếp bằng 5.000 bông tulip. Ai đi ngang cũng lấy được một bó về tặng mẹ, có nhân viên gói giùm. Trên biển ghi: \"Cần mua gì ở Tesco không?\"\n\nShop bạn mà làm, bạn sẽ gắn món gì lên bảng?\n\nNguồn: Tesco, BBH thực hiện, theo Creative Salon: https://creative.salon/articles/work/tesco-mothers-day-bbh\n#ytuongbanhang #bienquangcao", "tu": 72}, {"ten": "Bản kể chuyện", "chu": "5.000 bông tulip xếp thành chữ trên một tấm biển quảng cáo. Và người đi đường được lấy hoa mang về.\n\nTesco, một chuỗi siêu thị ở Anh, làm tấm biển này tại ga King's Cross, London, ngay trước Ngày của Mẹ. Biển cỡ 2,5 x 8 mét, ghi một câu: \"Cần mua gì ở Tesco không?\". Từ 10 giờ sáng đến 5 giờ chiều, ai ghé cũng lấy được một bó tặng mẹ, có nhân viên gói giùm.\n\nQuảng cáo khác bảo bạn là hoa đẹp. Tấm này đưa hoa tận tay, đúng lúc bạn đang vội và chưa kịp mua quà.\n\nỞ quy mô shop nhỏ, mình nghĩ tới:\n\n- Tiệm bánh: bảng gắn mấy chục túi bánh quy mini trước cửa, ai đi làm ngang thì lấy một túi.\n- Shop hoa: sáng 20/10, bảng cắm hoa dựng trước tiệm.\n- Quán cà phê: bảng dán phiếu uống thử, xé được.\n\nShop bạn sẽ gắn món gì lên bảng?\n\nNguồn: Tesco, BBH thực hiện, theo Creative Salon: https://creative.salon/articles/work/tesco-mothers-day-bbh\n#ytuongbanhang #bienquangcao", "tu": 159}]}, {"file": "nhap/2026-12-22-elecom-cap-sac-ngai-ngu.md", "meta": {"tieu_de": "Sợi dây sạc biết ngái ngủ", "y_tuong": "2026-12-22 số 8", "ma_chien_dich": "elecom-cap-sac-ngai-ngu", "kieu": "3", "anh": "anh/2026-12-22-elecom-cap-sac-ngai-ngu.jpg", "nguon_anh": "đăng trên Yanko Design", "goi_y_anh": "Vẽ ba khuôn mặt từ lim dim tới tỉnh táo cạnh một sợi dây sạc", "link_anh": "https://www.yankodesign.com/2026/12/21/this-usb-c-cable-uses-a-sleepy-face-to-hint-at-your-charging-power/"}, "ban": [{"ten": "Bản ngắn", "chu": "Có một sợi dây sạc biết ngái ngủ. 😴\n\nĐầu dây có màn hình nhỏ hiện một khuôn mặt. Điện vào yếu thì mặt lim dim. Điện vào mạnh hơn, mặt tỉnh dần.\n\nHãng Elecom có thể hiện con số cho chính xác. Nhưng khuôn mặt thì liếc qua là hiểu.\n\nỞ shop bạn, thông tin nào đang khô khan quá mà đổi thành khuôn mặt được?\n\nNguồn: Elecom, theo Yanko Design: https://www.yankodesign.com/2026/12/21/this-usb-c-cable-uses-a-sleepy-face-to-hint-at-your-charging-power/\n#ytuongbanhang #thietke", "tu": 66}, {"ten": "Bản kể chuyện", "chu": "Cắm sạc điện thoại, thấy đầu dây có khuôn mặt đang ngủ gật. Tức là điện vào còn yếu.\n\nĐây là sợi cáp của hãng Elecom. Một đầu dây có màn hình nhỏ hiện mặt nhân vật Shiro-chan. Điện vào càng mạnh, mặt càng tỉnh. Nó không cho biết pin còn bao nhiêu, cũng không hiện con số chính xác. Nhưng liếc một cái là hiểu, mà còn thấy thương thương.\n\nCon số thì người ta đọc rồi quên. Khuôn mặt thì nhớ.\n\nShop nhỏ mượn cách này dễ lắm:\n\n- Quán bún: độ cay bằng khuôn mặt, từ cười tươi tới khóc ròng.\n- Tiệm trà sữa: ít đường thì mặt tỉnh queo, nhiều đường thì mặt cười tít mắt.\n- Shop quần áo: vẽ khuôn mặt hoảng hốt cạnh dòng \"đừng sấy nóng\" trên tem giặt.\n\nChỉ cần một cây bút với mấy phút ngồi vẽ.\n\nBạn thử nghĩ xem, tấm bảng nào ở shop mình đang chờ được vẽ mặt?\n\nNguồn: Elecom, theo Yanko Design: https://www.yankodesign.com/2026/12/21/this-usb-c-cable-uses-a-sleepy-face-to-hint-at-your-charging-power/\n#ytuongbanhang #thietke", "tu": 160}]}, {"file": "nhap/2026-12-22-hop-trung-thu-o-an-quan.md", "meta": {"tieu_de": "Hộp bánh thành bàn cờ ô ăn quan", "y_tuong": "2026-12-22 số 9", "ma_chien_dich": "hop-trung-thu-o-an-quan", "kieu": "1", "anh": "anh/2026-12-22-hop-trung-thu-o-an-quan.jpg", "nguon_anh": "Thị trường Tài chính Tiền tệ, đã cắt bớt", "goi_y_anh": "Vẽ ô ăn quan vào mặt trong nắp hộp bánh, rải vài viên sỏi", "link_anh": "https://thitruongtaichinhtiente.vn/design-speak-out-2026-nang-cao-nang-luc-the-he-thiet-ke-bao-bi-tuong-lai-84872.html"}, "ban": [{"ten": "Bản ngắn", "chu": "Ăn hết bánh Trung thu, lấy cái hộp ra chơi ô ăn quan.\n\nĐó là ý tưởng của ReFold, đội sinh viên đoạt giải Nhất phần thiết kế hộp quà bánh Trung thu Kinh Đô tại cuộc thi Design Speak Out 2026. Cái hộp chuyển được thành bàn cờ cho cả nhà.\n\nĐây là bài dự thi, mình chưa thấy bán.\n\nNhà bạn đang giữ cái hộp nào vì không nỡ vứt?\n\nNguồn: đội ReFold, cuộc thi Design Speak Out 2026, theo Thị trường Tài chính Tiền tệ: https://thitruongtaichinhtiente.vn/design-speak-out-2026-nang-cao-nang-luc-the-he-thiet-ke-bao-bi-tuong-lai-84872.html\n#ytuongbanhang #baobi #trungthu", "tu": 72}, {"ten": "Bản kể chuyện", "chu": "Hộp bánh Trung thu thường đẹp xong rồi nằm góc bếp. Cái hộp này thì được lấy ra chơi ô ăn quan.\n\nNó tên là Khảm Nguyệt, do đội sinh viên ReFold thiết kế cho cuộc thi Design Speak Out 2026, đề bài là hộp quà bánh Trung thu Kinh Đô. Các bạn lấy cảm hứng từ nghề khảm xà cừ và mái đình làng đêm trăng rằm. Điểm hay nhất: cái hộp chuyển được thành bàn cờ ô ăn quan. Đội đoạt giải Nhất phần bao bì.\n\nNói trước là bài dự thi thôi, mình chưa thấy bán ngoài tiệm.\n\nMình thích vì nó cho cái hộp thêm một việc để làm. Hộp còn được chơi thì còn ở trong nhà, và tên tiệm in trên đó cũng còn ở lại.\n\nShop nhỏ không cần làm cầu kỳ. In bàn cờ caro vào mặt trong nắp hộp bánh, hộp giày là đủ.\n\nNhà bạn đang giữ cái hộp nào vì không nỡ vứt?\n\nNguồn: đội ReFold, cuộc thi Design Speak Out 2026, theo Thị trường Tài chính Tiền tệ: https://thitruongtaichinhtiente.vn/design-speak-out-2026-nang-cao-nang-luc-the-he-thiet-ke-bao-bi-tuong-lai-84872.html\n#ytuongbanhang #baobi #trungthu", "tu": 164}]}, {"file": "nhap/2026-12-22-ikea-dong-goi-copenhagen.md", "meta": {"tieu_de": "IKEA đóng thùng cả thành phố", "y_tuong": "2026-12-22 số 10", "ma_chien_dich": "ikea-dong-goi-copenhagen", "kieu": "1", "anh": "anh/2026-12-22-ikea-dong-goi-copenhagen.jpg", "nguon_anh": "đăng trên The Inspiration", "goi_y_anh": "Bọc một món đồ to trong shop bằng giấy carton, dán nhãn thật lớn", "link_anh": "https://theinspiration.com/2026/01/ikea-ikea-is-flat-packing-copenhagen-by-marketsquare/"}, "ban": [{"ten": "Bản ngắn", "chu": "IKEA từng đóng thùng cả một thành phố.\n\nXe buýt, tòa nhà, giàn giáo ở Copenhagen, Đan Mạch được bọc thành những thùng carton IKEA khổng lồ. Tất cả để nói một câu: đồ to giờ cũng có sẵn.\n\nVì khách cứ tưởng cửa hàng trong trung tâm chỉ để ngắm, muốn mua đồ lớn thì phải đi xa.\n\nKhách đang hiểu lầm điều gì về shop của bạn?\n\nNguồn: IKEA, Marketsquare thực hiện, theo Markedsføring: https://markedsforing.dk/artikler/nyheder/ikea-flatpacker-koebenhavn-og-vaekker-international-opsigt/\n#ytuongbanhang #ikea", "tu": 69}, {"ten": "Bản kể chuyện", "chu": "Khách không mua, vì họ tưởng IKEA không có hàng.\n\nChuyện ở cửa hàng IKEA giữa trung tâm Copenhagen, Đan Mạch. Nhiều người nghĩ đó là chỗ trưng bày để ngắm thôi. Cần sofa hay kệ sách, họ chạy ra cửa hàng ở xa hơn.\n\nIKEA mở rộng kho, thêm hơn 2.500 sản phẩm. Nhưng có hàng rồi mà khách không biết thì cũng như không. Vậy là họ bọc xe buýt, tòa nhà, giàn giáo, trạm chờ xe thành những thùng carton IKEA khổng lồ. Thông điệp đúng một câu: đồ to giờ cũng có sẵn.\n\nCái hay là họ không khoe món nào cả. Họ chỉ sửa đúng một điều khách đang hiểu sai.\n\nShop nhỏ nào cũng có một điều như vậy. Tiệm có giao hàng mà khách tưởng không. Quán có chỗ đậu xe hơi mà chẳng ai hay.\n\nThử hỏi ba khách quen xem. Họ đang hiểu lầm điều gì về shop của bạn?\n\nNguồn: IKEA, Marketsquare thực hiện, theo Markedsføring: https://markedsforing.dk/artikler/nyheder/ikea-flatpacker-koebenhavn-og-vaekker-international-opsigt/\n#ytuongbanhang #ikea", "tu": 159}]}];
+const MUC = ["Dùng luôn", "Sửa nhẹ", "Viết lại", "Bỏ"];
+const DONG_HIEN = 5; // Facebook cuts long posts after roughly this many lines
+const KHOA = "xem-thu-bai-dang";
+
+// Review state lives only in this browser. Edits are tied to the exact draft text,
+// so a regenerated draft never shows an outdated edit.
+let nho = {};
+try { nho = JSON.parse(localStorage.getItem(KHOA)) || {}; } catch {}
+nho.bai ||= {};
+const luu = () => { try { localStorage.setItem(KHOA, JSON.stringify(nho)); } catch {} };
+const xet = b => (nho.bai[b.file] ||= { ban: 0, muc: "", ghi: "", sua: {} });
+const chuHienTai = (b, i) => { const s = xet(b).sua[i]; return s && s.goc === b.ban[i].chu ? s.moi : b.ban[i].chu; };
+const daSua = (b, i) => chuHienTai(b, i) !== b.ban[i].chu;
+// The photo credit is stored apart from the caption and added right after the source line
+const ghepAnh = (b, t) => {
+  if (!b.meta.anh || !b.meta.nguon_anh) return t;
+  const dong = t.split("\n"), n = dong.findLastIndex(d => /^\s*Nguồn:/.test(d));
+  dong.splice(n < 0 ? dong.length : n + 1, 0, "Ảnh: " + b.meta.nguon_anh);
+  return dong.join("\n");
+};
+const demTu = t => t.split("\n").filter(d => !/^\s*(Nguồn:|#[\p{L}\d])/u.test(d)).join(" ").split(/\s+/).filter(x => /[\p{L}\d]/u.test(x)).length;
+
+const el = (the, lop, chu) => { const e = document.createElement(the); if (lop) e.className = lop; if (chu != null) e.textContent = chu; return e; };
+const nut = (chu, lam) => { const b = el("button", "", chu); b.type = "button"; b.onclick = lam; return b; };
+
+function doChu(noi, chu) { // links and hashtags in blue, everything else as plain text
+  noi.textContent = "";
+  for (const m of chu.split(/(https?:\/\/\S+|(?<!\S)#[\p{L}\p{N}_]+)/u)) {
+    if (/^https?:/.test(m)) { const a = el("a", "", m); a.href = m; a.target = "_blank"; a.rel = "noopener"; noi.append(a); }
+    else if (/^#[\p{L}\p{N}_]/u.test(m)) { const s = el("span", "", m); s.style.color = "var(--xanh)"; noi.append(s); }
+    else noi.append(m);
+  }
+}
+
+function hienChu(noi, chu, moRong) {
+  doChu(noi, chu);
+  if (moRong) return;
+  const kieu = getComputedStyle(noi);
+  const toiDa = parseFloat(kieu.lineHeight) * DONG_HIEN + parseFloat(kieu.paddingTop) + parseFloat(kieu.paddingBottom) + 2;
+  if (noi.scrollHeight <= toiDa) return;
+  const them = nut("Xem thêm", () => hienChu(noi, chu, true));
+  const thu = n => { doChu(noi, chu.slice(0, n).replace(/[\s.,:;!?]+$/, "") + "… "); noi.append(them); return noi.scrollHeight <= toiDa; };
+  let a = 0, b = chu.length;
+  while (a < b) { const g = (a + b + 1) >> 1; thu(g) ? a = g : b = g - 1; }
+  const cach = chu.slice(0, a).search(/\s\S*$/);
+  thu(cach > 0 ? cach : a);
+}
+
+function veBai(b, so) {
+  const x = xet(b);
+  if (!b.ban[x.ban]) x.ban = 0;
+  const hang = el("section", "hang");
+  const the = el("article", "bai");
+
+  const dau = el("div", "dau");
+  const avatar = el("div", "anh-trang"), ten = el("div", "ten");
+  const khoi = el("div"); khoi.append(ten, el("div", "phu", "Bản nháp · Công khai"));
+  dau.append(avatar, khoi);
+  const chu = el("div", "chu");
+  let anh;
+  if (b.meta.anh) { anh = el("img", "anh-bai"); anh.src = b.meta.anh; anh.alt = "Ảnh minh họa: " + (b.meta.tieu_de || ""); }
+  else { anh = el("div", "khung-anh"); anh.append(el("b", "", "Chỗ đặt ảnh"), el("span", "", b.meta.goi_y_anh || "")); }
+  const hd = el("div", "hanh-dong"); ["Thích", "Bình luận", "Chia sẻ"].forEach(t => hd.append(el("span", "", t)));
+  the.append(dau, chu, anh, hd);
+
+  const ben = el("aside", "xet");
+  const thongTin = el("p"), dauSua = el("p", "da-sua");
+  const chonBan = el("div", "nhom"), chonMuc = el("div", "nhom"), viec = el("div", "nhom");
+  const nutBan = b.ban.map((v, i) => nut(v.ten, () => { x.ban = i; luu(); dongSua(); ve(); }));
+  chonBan.append(...nutBan);
+  const nutMuc = MUC.map(m => nut(m, () => { x.muc = x.muc === m ? "" : m; luu(); ve(); }));
+  chonMuc.append(...nutMuc);
+
+  let o = null;
+  const dongSua = () => { if (o) { o.remove(); o = null; chu.hidden = false; nutSua.textContent = "Sửa chữ"; } };
+  const nutSua = nut("Sửa chữ", () => {
+    if (o) { dongSua(); ve(); return; }
+    o = el("textarea", "sua"); o.setAttribute("aria-label", "Sửa caption"); o.value = chuHienTai(b, x.ban);
+    o.oninput = () => { x.sua[x.ban] = { goc: b.ban[x.ban].chu, moi: o.value }; luu(); veThongTin(); };
+    chu.hidden = true; chu.after(o); o.style.height = Math.max(160, o.scrollHeight + 4) + "px"; nutSua.textContent = "Xong"; o.focus();
+  });
+  const nutTra = nut("Trả lại bản gốc", () => { delete x.sua[x.ban]; luu(); dongSua(); ve(); });
+  const nutChep = nut("Chép bài", async () => {
+    const t = ghepAnh(b, chuHienTai(b, x.ban)).trim();
+    try { await navigator.clipboard.writeText(t); }
+    catch { const k = el("textarea"); k.value = t; ben.append(k); k.select(); document.execCommand("copy"); k.remove(); }
+    nutChep.textContent = "Đã chép"; setTimeout(() => nutChep.textContent = "Chép bài", 1500);
+  });
+  viec.append(nutSua, nutChep, nutTra);
+
+  const ghi = el("textarea"); ghi.placeholder = "Ghi chú: chỗ nào chưa ưng?"; ghi.value = x.ghi; ghi.setAttribute("aria-label", "Ghi chú cho bài " + so);
+  ghi.oninput = () => { x.ghi = ghi.value; luu(); veDem(); };
+
+  ben.append(el("h2", "", so + ". " + (b.meta.tieu_de || b.file)), chonBan, thongTin, chonMuc, ghi, viec, dauSua);
+  const lk = el("p"), link = (chu, den) => { const a = el("a", "", chu); a.href = den; a.target = "_blank"; a.rel = "noopener"; return a; };
+  if (b.meta.anh) lk.append(link("Mở ảnh", b.meta.anh), " · ");
+  if (b.meta.link_anh) lk.append(link("Trang gốc của ảnh", b.meta.link_anh));
+  ben.append(lk);
+
+  function veThongTin() {
+    thongTin.textContent = demTu(chuHienTai(b, x.ban)) + " từ · " + b.file;
+    const s = daSua(b, x.ban);
+    dauSua.hidden = nutTra.hidden = !s;
+    dauSua.textContent = "Bạn đã sửa bản này";
+    veDem();
+  }
+  function ve() {
+    const t = nho.trang || "Trang của bạn";
+    ten.textContent = t; avatar.textContent = t.trim().charAt(0).toUpperCase();
+    nutBan.forEach((n, i) => n.setAttribute("aria-pressed", i === x.ban));
+    nutMuc.forEach(n => n.setAttribute("aria-pressed", n.textContent === x.muc));
+    veThongTin();
+    if (!o) hienChu(chu, ghepAnh(b, chuHienTai(b, x.ban)), false);
+  }
+  hang.append(the, ben);
+  return { hang, ve, dongSua, x };
+}
+
+const o = id => document.getElementById(id);
+const coNhanXet = b => { const x = xet(b); return x.muc || x.ghi.trim() || b.ban.some((_, i) => daSua(b, i)); };
+function veDem() { o("chep").textContent = `Chép nhận xét (${BAI.filter(coNhanXet).length}/${BAI.length} bài)`; }
+const ds = BAI.map((b, i) => veBai(b, i + 1));
+const veHet = () => { ds.forEach(d => d.ve()); veDem(); };
+ds.forEach(d => o("danh-sach").append(d.hang));
+
+function datKho(dt) {
+  document.body.classList.toggle("dien-thoai", dt); nho.dt = dt; luu();
+  o("kho-dt").setAttribute("aria-pressed", dt); o("kho-may").setAttribute("aria-pressed", !dt); veHet();
+}
+o("kho-dt").onclick = () => datKho(true);
+o("kho-may").onclick = () => datKho(false);
+const tatCa = i => { ds.forEach(d => { d.x.ban = i; d.dongSua(); }); luu(); veHet(); };
+o("tat-ngan").onclick = () => tatCa(0);
+o("tat-ke").onclick = () => tatCa(1);
+o("ten-trang").value = nho.trang || "";
+o("ten-trang").placeholder = "Trang của bạn";
+o("ten-trang").oninput = e => { nho.trang = e.target.value; luu(); veHet(); };
+
+function nhanXet() {
+  const ra = ["Nhận xét từ khung xem thử:"];
+  BAI.forEach((b, i) => {
+    if (!coNhanXet(b)) return;
+    const x = xet(b);
+    ra.push("", `[${i + 1}] ${b.file} | ${b.ban[x.ban].ten} | ${x.muc || "chưa xếp loại"}`);
+    if (x.ghi.trim()) ra.push("Ghi chú: " + x.ghi.trim());
+    b.ban.forEach((v, j) => { if (daSua(b, j)) ra.push(`Chữ đã sửa (${v.ten}):`, "<<<", chuHienTai(b, j).trim(), ">>>"); });
+  });
+  return ra.length > 1 ? ra.join("\n") : "Chưa có nhận xét nào. Chọn Dùng luôn, Sửa nhẹ, Viết lại hoặc Bỏ ở cạnh mỗi bài.";
+}
+async function chep() {
+  const k = o("ket-qua");
+  try { await navigator.clipboard.writeText(k.value); } catch { k.select(); document.execCommand("copy"); }
+  o("bao").textContent = "Đã chép. Dán vào khung chat với Claude.";
+}
+o("chep").onclick = () => { o("ket-qua").value = nhanXet(); o("bao").textContent = ""; o("hop").showModal(); };
+o("chep-lai").onclick = chep;
+o("dong").onclick = () => o("hop").close();
+
+datKho(!!nho.dt);
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Third-party images and scraped feed content stay local
+anh/
+data/
+
+# Local settings and caches
+.claude/settings.local.json
+__pycache__/
+*.pyc
+.venv/
+.env

@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(python scripts/kho.py:*)",
+      "WebFetch(domain:thedieline.com)",
+      "WebFetch(domain:packagingoftheworld.com)",
+      "WebFetch(domain:www.yankodesign.com)",
+      "WebFetch(domain:yankodesign.com)",
+      "WebFetch(domain:www.dezeen.com)",
+      "WebFetch(domain:dezeen.com)",
+      "WebFetch(domain:www.thisiscolossal.com)",
+      "WebFetch(domain:thisiscolossal.com)",
+      "WebFetch(domain:www.famouscampaigns.com)",
+      "WebFetch(domain:famouscampaigns.com)",
+      "WebFetch(domain:www.adsoftheworld.com)",
+      "WebFetch(domain:adsoftheworld.com)",
+      "WebFetch(domain:advertisingvietnam.com)",
+      "WebFetch(domain:www.brandsvietnam.com)",
+      "WebFetch(domain:brandsvietnam.com)"
+    ]
+  }
+}

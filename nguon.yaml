@@ -1,0 +1,84 @@
+# kieu: rss  -> scripts/kho.py lấy tự động
+# kieu: web  -> Claude tự đọc bằng WebFetch khi chạy skill
+# bi_chan: ... -> nguồn từ chối đọc tự động, bỏ qua. Xóa dòng này nếu muốn thử lại
+nguon:
+  # --- Nước ngoài, RSS đã chạy được ---
+  - ten: Dieline
+    kieu: rss
+    url: https://thedieline.com/feed
+    bi_chan: "403 khi thử 2026-12-22"
+    manh: bao bì, nhận diện
+    ghi_chu: RSS chỉ có tóm tắt, phải mở bài gốc
+  - ten: Packaging of the World
+    kieu: rss
+    url: https://packagingoftheworld.com/feed
+    manh: bao bì
+    ghi_chu: RSS chỉ có tóm tắt; nhiều bài là đồ án, phải ghi rõ nếu là concept. 2026-12-22 WebFetch không mở được trang bài viết
+  - ten: Yanko Design
+    kieu: rss
+    url: https://www.yankodesign.com/feed/
+    manh: sản phẩm lạ
+    ghi_chu: lẫn bài gợi ý mua hàng và concept chưa sản xuất, lọc kỹ
+  - ten: Dezeen
+    kieu: rss
+    url: https://www.dezeen.com/feed/
+    manh: thiết kế, cửa hàng, sắp đặt
+    ghi_chu: phần lớn là kiến trúc nhà ở, loại nhanh từ tiêu đề. 2026-12-22 trang bài viết trả 403, chỉ đọc được RSS
+  - ten: Colossal
+    kieu: rss
+    url: https://www.thisiscolossal.com/feed/
+    manh: hình ảnh gây kinh ngạc
+    ghi_chu: phần lớn là nghệ thuật, chỉ lấy bài rút được bài học marketing
+
+  # --- Nước ngoài, phải đọc trang ---
+  - ten: Famous Campaigns
+    kieu: web
+    url: https://www.famouscampaigns.com/
+    bi_chan: "403 khi thử 2026-12-22"
+    manh: chiêu quảng cáo lạ, biển ngoài trời, sự kiện
+    ghi_chu: hợp nhất với mục tiêu. RSS (/feed/) báo lỗi khi thử, thử lại một lần
+  - ten: Ads of the World
+    kieu: web
+    url: https://www.adsoftheworld.com/
+    bi_chan: "trả trang rỗng khi thử 2026-12-22"
+    manh: phim quảng cáo, print
+    ghi_chu: không hiện ngày đăng, phải mở từng bài
+
+  # --- Việt Nam, phải đọc trang (không thấy RSS) ---
+  - ten: Advertising Vietnam - Chiến dịch
+    kieu: web
+    url: https://advertisingvietnam.com/category/creative-campaign
+    bi_chan: "403 khi thử 2026-12-22"
+    manh: chiến dịch trong nước và quốc tế
+    ghi_chu: có ngày đăng, trang tiếp theo dùng ?page=2
+  - ten: Advertising Vietnam - Bao bì
+    kieu: web
+    url: https://advertisingvietnam.com/category/creative-packaging
+    bi_chan: "403 khi thử 2026-12-22"
+  - ten: Advertising Vietnam - Ngoài trời
+    kieu: web
+    url: https://advertisingvietnam.com/category/ooh
+    bi_chan: "403 khi thử 2026-12-22"
+  - ten: Brands Vietnam - Creative Work
+    kieu: web
+    url: https://www.brandsvietnam.com/page/creative-work/
+    bi_chan: "403 khi thử 2026-12-22"
+    manh: case study Việt Nam
+    ghi_chu: không hiện ngày đăng; nhiều bài PR, đối chiếu nguồn khác
+
+# Kho ý tưởng cho lần chạy đầu tiên
+khoi_dong:
+  - https://www.famouscampaigns.com/2026/12/the-60-best-brand-campaigns-of-2026/
+  - https://www.famouscampaigns.com/2026/12/the-45-best-billboards-of-2026/
+  - https://www.famouscampaigns.com/2026/12/the-best-experiential-and-cooh-campaigns-of-2026/
+
+# Mỗi lần chạy không có chủ đề thì xoay vòng một chủ đề để tìm thêm bằng WebSearch
+chu_de_xoay_vong:
+  - bao bì khiến người ta muốn giữ lại
+  - biển quảng cáo tận dụng vị trí đặt
+  - sản phẩm kỳ quặc do thương hiệu lớn làm
+  - marketing gần như không tốn tiền
+  - cửa hàng hoặc sự kiện gây xếp hàng
+  - quảng cáo thất bại hoặc gây tranh cãi và bài học
+  - chiến dịch Tết và các dịp lễ
+  - quảng cáo Thái Lan, Nhật Bản, Hàn Quốc
